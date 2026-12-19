@@ -7,7 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class FixedWindowRateLimiter extends RateLimiter {
-    private final Map<String, Integer> requestCounts = new ConcurrentHashMap<>();
+    private final Map<String, Integer> tokens = new ConcurrentHashMap<>();
     private final Map<String, Long> lastWindowStart = new ConcurrentHashMap<>();
 
     public FixedWindowRateLimiter(RateLimitConfig config) {
@@ -19,7 +19,7 @@ public class FixedWindowRateLimiter extends RateLimiter {
         AtomicBoolean allowed = new AtomicBoolean(false);
         long currentWindow = (System.currentTimeMillis() / 1000) / config.getWindowInSeconds();
 
-        requestCounts.compute(userId, (key, count) -> {
+        tokens.compute(userId, (key, count) -> {
             long lastWindow = lastWindowStart.getOrDefault(userId, -1L);
 
             if (lastWindow != currentWindow) {
