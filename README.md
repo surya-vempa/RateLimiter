@@ -44,4 +44,3 @@ It limits requests by **user ID** and **subscription tier** (`FREE` vs. `PREMIUM
                      |  false : return HTTP 429     |
                      +------------------------------+
 
- <img width="2816" height="1536" alt="image" src="https://github.com/user-attachments/assets/85fd5614-b8b5-47eb-bd0f-e6ea2575f61a" />
